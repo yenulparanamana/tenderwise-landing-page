@@ -1,45 +1,74 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Problem from './components/Problem'
-import HowItWorks from './components/HowItWorks'
-import Features from './components/Features'
-import WhyTenderWise from './components/WhyTenderWise'
-import Team from './components/Team'
-import Waitlist from './components/Waitlist'
-import PrivacyNotice from './components/PrivacyNotice'
-import Footer from './components/Footer'
 
-/*
-  TenderWise landing page.
-  App.tsx only puts the sections together; each section lives in its own
-  component inside src/components so the team can work on them separately.
-*/
-function App() {
+import { motion, useScroll, useSpring } from "framer-motion";
+import { ThemeProvider } from "./context/ThemeContext";
+
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import LogoMarquee from "./components/LogoMarquee";
+import Problem from "./components/Problem";
+import Solution from "./components/Solution";
+import Capabilities from "./components/Capabilities";
+import Differentiators from "./components/Differentiators";
+import HowItWorks from "./components/HowItWorks";
+import Showcase from "./components/Showcase";
+import Trust from "./components/Trust";
+import Testimonials from "./components/Testimonials";
+import Pricing from "./components/Pricing";
+import FAQ from "./components/FAQ";
+import CTA from "./components/CTA";
+import Footer from "./components/Footer";
+
+function MainContent() {
+  const { scrollYProgress } = useScroll();
+
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
   return (
-    <div className="aurora-bg min-h-screen">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-electric focus:px-4 focus:py-2 focus:text-white"
-      >
-        Skip to content
-      </a>
+    <div className="min-h-screen bg-paper font-sans text-navy-900 antialiased transition-colors duration-300">
+
+      {/* Dynamic theme reading-progress bar */}
+      <motion.div
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left"
+        style={{
+          scaleX,
+          background:
+            "linear-gradient(to right, var(--tw-accent-dark), var(--tw-accent-primary), var(--tw-accent-light))",
+        }}
+        aria-hidden="true"
+      />
 
       <Navbar />
 
-      <main id="main">
+      <main>
         <Hero />
+        <LogoMarquee />
         <Problem />
+        <Solution />
+        <Capabilities />
+        <Differentiators />
         <HowItWorks />
-        <Features />
-        <WhyTenderWise />
-        <Team />
-        <Waitlist />
-        <PrivacyNotice />
+        <Showcase />
+        <Trust />
+        <Testimonials />
+        <Pricing />
+        <FAQ />
+        <CTA />
       </main>
 
       <Footer />
+
     </div>
-  )
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <ThemeProvider>
+      <MainContent />
+    </ThemeProvider>
+  );
+}

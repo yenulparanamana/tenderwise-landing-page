@@ -1,57 +1,278 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
-import DashboardPreview from './DashboardPreview'
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  CheckCircle2,
+  CircleAlert,
+  Eye,
+  FileSearch,
+  PlayCircle,
+  ShieldCheck,
+  Sparkles,
+  FileDiff,
+  ListChecks,
+  Star,
+} from "lucide-react";
 
-function Hero() {
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.11, delayChildren: 0.15 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] as const } },
+};
+
+function ScoreRing() {
+  const R = 52;
+  const C = 2 * Math.PI * R;
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative px-4 pb-24 pt-36 sm:pt-44">
-      {/* Background lighting */}
-      <div className="grid-texture" aria-hidden="true" />
-      <div className="light-beam" aria-hidden="true" />
-      <div className="light-beam-core" aria-hidden="true" />
-
-      <div className="relative mx-auto max-w-4xl text-center">
-        <span className="eyebrow fade-up">
-          <Sparkles size={15} aria-hidden="true" />
-          AI-powered tender eligibility for Sri Lankan SMEs
-        </span>
-
-        <h1
-          id="hero-title"
-          className="fade-up delay-1 mt-7 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl md:text-7xl"
-        >
-          Know  if you QUALIFY
-          <span className="text-gradient block">before you BID</span>
-        </h1>
-
-        <p className="fade-up delay-2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          TenderWise reads government tender documents, checks every requirement against your company&apos;s
-          own evidence, explains each result, and turns gaps into a clear preparation plan before the
-          deadline.
-        </p>
-
-        <div className="fade-up delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href="#waitlist"
-            className="btn-glow inline-flex items-center gap-2 rounded-full bg-electric px-7 py-3.5 font-semibold text-white transition-colors hover:bg-electric-light"
-          >
-            Join the waitlist
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
-          <a
-            href="#how-it-works"
-            className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
-          >
-            See how it works
-          </a>
-        </div>
+    <div className="relative h-[132px] w-[132px] shrink-0" role="img" aria-label="Bid readiness score: 78 out of 100">
+      <svg viewBox="0 0 132 132" className="h-full w-full -rotate-90">
+        <circle cx="66" cy="66" r={R} fill="none" stroke="rgba(10,29,51,0.08)" strokeWidth="11" />
+        <circle
+          cx="66" cy="66" r={R} fill="none" stroke="url(#heroScoreGrad)" strokeWidth="11" strokeLinecap="round"
+          strokeDasharray={C} strokeDashoffset={C * 0.22}
+          className="animate-dash-draw"
+        />
+        <defs>
+          <linearGradient id="heroScoreGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--tw-accent-light)" />
+            <stop offset="55%" stopColor="var(--tw-accent-primary)" />
+            <stop offset="100%" stopColor="var(--tw-accent-dark)" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-display text-[34px] font-semibold leading-none text-navy-900 tabular">78</span>
+        <span className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[var(--tw-accent-text)]">Ready</span>
       </div>
-
-      <div className="fade-up delay-4 relative mx-auto mt-20 max-w-6xl sm:mt-24">
-        <div className="light-pool" aria-hidden="true" />
-        <DashboardPreview />
-      </div>
-    </section>
-  )
+    </div>
+  );
 }
 
-export default Hero
+const REQ_ROWS = [
+  { text: "Audited financials — last 3 years", ref: "§4.2 · FIN-01", status: "met" as const },
+  { text: "ISO 9001:2015 certification", ref: "§6.1 · TCH-03", status: "missing" as const },
+  { text: "Similar contracts ≥ LKR 25M (×2)", ref: "§5.4 · EXP-02", status: "review" as const },
+];
+
+const STATUS = {
+  met: { label: "Met", cls: "text-emerald-700 bg-emerald-50 border-emerald-600/25", icon: "text-emerald-600", Icon: CheckCircle2 },
+  missing: { label: "Evidence missing", cls: "text-amber-700 bg-amber-50 border-amber-600/25", icon: "text-amber-600", Icon: CircleAlert },
+  review: { label: "Needs review", cls: "text-sky-700 bg-sky-50 border-sky-600/25", icon: "text-sky-600", Icon: Eye },
+};
+
+export default function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden bg-[linear-gradient(180deg,var(--tw-hero-gradient-1)_0%,var(--tw-hero-gradient-2)_58%,var(--tw-hero-gradient-3)_100%)]">
+      {/* Ambient background */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-grid-light opacity-60" />
+        <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,var(--tw-glow),transparent_65%)]" />
+        <div className="absolute -left-40 top-40 h-[480px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,130,190,0.12),transparent_65%)]" />
+        <div className="absolute -right-44 bottom-0 h-[480px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,var(--tw-glow),transparent_70%)]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-[110px] sm:px-6 sm:pt-[124px] lg:px-8 lg:pb-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
+          {/* ---------- Copy ---------- */}
+          <motion.div variants={container} initial="hidden" animate="show" className="max-w-2xl">
+            <motion.div
+              variants={item}
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-stone-soft bg-white/85 py-1.5 pl-2 pr-4 shadow-sm backdrop-blur"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping-dot rounded-full bg-[var(--tw-accent-primary)]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--tw-accent-primary)]" />
+              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--tw-accent-text)]">
+                AI Tender Intelligence · Built for Sri Lanka
+              </span>
+            </motion.div>
+
+            <motion.h1
+              variants={item}
+              className="text-balance font-display text-[42px] font-medium leading-[1.06] tracking-[-0.01em] text-navy-900 sm:text-6xl xl:text-[66px]"
+            >
+              Read every requirement.
+              <br />
+              <span
+                className="italic text-transparent"
+                style={{
+                  backgroundImage: "linear-gradient(115deg, var(--tw-accent-dark) 0%, var(--tw-accent-primary) 45%, var(--tw-accent-light) 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                }}
+              >
+                Bid with confidence.
+              </span>
+            </motion.h1>
+
+            <motion.p variants={item} className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate-600">
+              TenderWise reads tender documents like a bid manager who never sleeps — extracting eligibility criteria,
+              checking them against your company evidence, exposing what&rsquo;s missing, and turning every gap into an
+              action plan. In minutes, not weeks.
+            </motion.p>
+
+            <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#cta"
+                className="theme-accent-btn group inline-flex h-[52px] items-center justify-center gap-2 rounded-md px-6 text-[15px] font-bold"
+              >
+                Analyse my first tender — free
+                <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.4} />
+              </a>
+              <a
+                href="#showcase"
+                className="inline-flex h-[52px] items-center justify-center gap-2 rounded-md border border-navy-900/15 bg-white px-6 text-[15px] font-semibold text-navy-900 shadow-sm transition-all duration-300 hover:border-navy-900/25 hover:bg-stone-50"
+              >
+                <PlayCircle className="h-5 w-5 text-[var(--tw-accent-text)]" strokeWidth={1.8} />
+                See the platform
+              </a>
+            </motion.div>
+
+            <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-medium text-slate-500">
+              {["14-day free trial", "No credit card required", "Your data is never used to train public AI"].map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--tw-accent-primary)]" strokeWidth={2.2} />
+                  {t}
+                </span>
+              ))}
+            </motion.div>
+
+            {/* Social proof */}
+            <motion.div variants={item} className="mt-9 flex items-center gap-5 border-t border-stone-soft pt-6">
+              <div className="flex -space-x-2.5" aria-hidden="true">
+                {[
+                  { i: "NP", c: "#1f4061" },
+                  { i: "FR", c: "#3d2f5a" },
+                  { i: "DA", c: "#0f3a3a" },
+                  { i: "SK", c: "#4a2c2c" },
+                  { i: "+", c: "var(--tw-accent-primary)" },
+                ].map((a, idx) => (
+                  <span
+                    key={idx}
+                    className="grid h-9 w-9 place-items-center rounded-full border-2 border-white text-[10px] font-bold text-white shadow-sm"
+                    style={{ background: a.c }}
+                  >
+                    {a.i}
+                  </span>
+                ))}
+              </div>
+              <div className="text-[12px] leading-snug">
+                <span className="flex items-center gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="h-3.5 w-3.5"
+                      style={{ fill: "var(--tw-accent-primary)", color: "var(--tw-accent-primary)" }}
+                      strokeWidth={0}
+                    />
+                  ))}
+                  <span className="ml-1 font-bold text-navy-900">4.9/5</span>
+                </span>
+                <span className="mt-0.5 block text-slate-500">from 480+ SME reviewers across Sri Lanka</span>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* ---------- Product mock ---------- */}
+          <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
+            <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--tw-glow),transparent_65%)] blur-2xl" aria-hidden="true" />
+
+            {/* Floating chip: Gap-to-Action */}
+            <div className="animate-float absolute -right-2 -top-6 z-20 hidden items-center gap-2.5 rounded-xl border border-stone-soft bg-white/95 px-3.5 py-2.5 shadow-lift backdrop-blur sm:flex" aria-hidden="true">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--tw-accent-soft)]">
+                <ListChecks className="h-4.5 w-4.5 text-[var(--tw-accent-text)]" strokeWidth={1.8} />
+              </span>
+              <span>
+                <span className="block text-[10.5px] font-bold text-navy-900">Gap-to-Action</span>
+                <span className="block text-[9.5px] font-medium text-[var(--tw-accent-text)]">3 tasks auto-created · owners assigned</span>
+              </span>
+            </div>
+
+            {/* Floating chip: Amendment */}
+            <div className="animate-float-soft absolute -left-2 bottom-24 z-20 hidden max-w-[210px] items-start gap-2.5 rounded-xl border border-stone-soft bg-white/95 px-3.5 py-2.5 shadow-lift backdrop-blur md:flex" aria-hidden="true">
+              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50">
+                <FileDiff className="h-4.5 w-4.5 text-sky-700" strokeWidth={1.8} />
+              </span>
+              <span>
+                <span className="block text-[10.5px] font-bold text-navy-900">Amendment v3 → v4</span>
+                <span className="block text-[9.5px] font-medium leading-snug text-sky-700">Clause 7.2 changed · deadline moved to 28 Mar</span>
+              </span>
+            </div>
+
+            {/* Main analysis card */}
+            <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-soft bg-white shadow-[0_36px_80px_-32px_rgba(8,26,46,0.25)]">
+              {/* Card header */}
+              <div className="flex items-center justify-between gap-3 border-b border-stone-soft bg-mist px-5 py-3.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-stone-soft bg-white">
+                    <FileSearch className="h-4 w-4 text-[var(--tw-accent-text)]" strokeWidth={1.8} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[11px] font-bold text-navy-900">IT-2026-014 · ICT Infrastructure Upgrade</p>
+                    <p className="text-[9px] font-medium uppercase tracking-wider text-slate-400">Govt. e-Procurement · NCB · v4</p>
+                  </div>
+                </div>
+                <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-50 px-2 py-1 text-[8.5px] font-bold uppercase tracking-wider text-emerald-700">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                  Analysed
+                </span>
+              </div>
+
+              {/* Score + summary */}
+              <div className="flex items-center gap-5 border-b border-stone-soft px-5 py-4">
+                <ScoreRing />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Eligibility assessment</p>
+                  <p className="mt-1 font-display text-[17px] font-medium leading-snug text-navy-900">Preliminarily eligible — 2 gaps to close</p>
+                  <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
+                    {[
+                      { n: "29", l: "Met", c: "text-emerald-700" },
+                      { n: "07", l: "Missing", c: "text-amber-700" },
+                      { n: "06", l: "Review", c: "text-sky-700" },
+                    ].map((s) => (
+                      <div key={s.l} className="rounded-lg border border-stone-soft bg-mist px-2 py-1.5">
+                        <p className={`text-[15px] font-bold leading-none tabular ${s.c}`}>{s.n}</p>
+                        <p className="mt-1 text-[8px] font-semibold uppercase tracking-wider text-slate-400">{s.l}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Requirements with scan line */}
+              <div className="relative px-5 py-4">
+                <div className="animate-scan pointer-events-none absolute inset-x-4 h-16 bg-gradient-to-b from-transparent via-[var(--tw-accent-primary)]/15 to-transparent" />
+                <p className="mb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-400">Explainable verdicts</p>
+                <ul className="space-y-2">
+                  {REQ_ROWS.map((r) => {
+                    const S = STATUS[r.status];
+                    return (
+                      <li key={r.text} className="flex items-center gap-2.5 rounded-lg border border-stone-soft bg-white px-3 py-2 transition-colors hover:border-[var(--tw-accent-primary)]/40">
+                        <S.Icon className={`h-4 w-4 shrink-0 ${S.icon}`} strokeWidth={1.9} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[11px] font-semibold text-navy-900">{r.text}</span>
+                          <span className="block text-[8.5px] font-medium tracking-wide text-slate-400">{r.ref}</span>
+                        </span>
+                        <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[8px] font-bold uppercase tracking-wide ${S.cls}`}>{S.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[var(--tw-accent-soft-border)] bg-[var(--tw-accent-soft)] px-3 py-2">
+                  <span className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[var(--tw-accent-text)]">
+                    <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    Evidence cited: FIN-ST-01 → bank statements FY22/23–FY24/25 ✓
+                  </span>
+                  <span className="hidden items-center gap-1 text-[8.5px] font-bold uppercase text-slate-400 sm:flex"><ShieldCheck className="h-3 w-3" /> Explainable AI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

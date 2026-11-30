@@ -1,19 +1,43 @@
 
-interface LogoProps {
-  size?: number;
+type LogoProps = {
+  variant?: "dark" | "light";
   className?: string;
-}
+};
 
 export default function Logo({
-  size = 40,
+  variant = "dark",
   className = "",
 }: LogoProps) {
+  const onDark = variant === "light";
+
   return (
-    <img
-      src="/tenderwise-logo.png"
-      alt="TenderWise"
-      style={{ height: size }}
-      className={`w-auto object-contain ${className}`}
-    />
+    <a
+      href="#top"
+      className={`group inline-flex items-center ${className}`}
+      aria-label="TenderWise - Back to top"
+    >
+      {/* TenderWise text logo */}
+      <span className="leading-none">
+        <span
+          className={`block font-display text-[21px] font-semibold tracking-tight ${
+            onDark ? "text-white" : "text-navy-900"
+          }`}
+        >
+          Tender
+          <span style={{ color: "var(--tw-logo-accent)" }}>
+            Wise
+          </span>
+        </span>
+
+        {/* Brand subtitle */}
+        <span
+          className={`mt-1 block text-[9px] font-semibold uppercase tracking-[0.18em] ${
+            onDark ? "text-white/45" : "text-navy-900/60"
+          }`}
+        >
+          Tender Intelligence
+        </span>
+      </span>
+    </a>
   );
 }

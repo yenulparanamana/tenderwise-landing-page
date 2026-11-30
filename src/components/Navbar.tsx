@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, X, PlayCircle } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
@@ -112,18 +112,6 @@ export default function Navbar() {
 
           {/* Light / Dark theme selector */}
           <ThemeToggle />
-
-          {/* Book a demo */}
-          <a
-            href="#cta"
-            className="inline-flex shrink-0 items-center gap-1.5
-              whitespace-nowrap text-[12px] font-semibold
-              text-navy-800 transition-colors
-              hover:text-[var(--tw-accent-text)]"
-          >
-            <PlayCircle className="h-4 w-4" />
-            Book a demo
-          </a>
 
           {/* Start free assessment */}
           <a

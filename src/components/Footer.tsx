@@ -36,13 +36,13 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-stone-soft bg-mist text-slate-600">
+    <footer className="border-t border-stone-soft bg-mist text-theme-body">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top grid */}
         <div className="grid gap-12 py-14 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Logo variant="dark" />
-            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-theme-body">
               The AI-powered tender intelligence platform for Sri Lankan SMEs — understand every requirement, assess your eligibility, close the gaps, and bid with confidence.
             </p>
             <div className="mt-5 flex gap-2.5">
@@ -56,7 +56,7 @@ export default function Footer() {
                   key={label}
                   href="#top"
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-lg border border-stone-soft bg-white text-slate-500 transition-all duration-300 hover:border-[var(--tw-accent-primary)] hover:text-[var(--tw-accent-text)]"
+                  className="grid h-10 w-10 place-items-center rounded-lg border border-stone-soft bg-theme-surface text-theme-muted transition-all duration-300 hover:border-[var(--tw-accent-primary)] hover:text-[var(--tw-accent-text)]"
                 >
                   <Icon className="h-4.5 w-4.5" strokeWidth={1.7} />
                 </a>
@@ -66,7 +66,7 @@ export default function Footer() {
               <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--tw-accent-text)]">
                 Made in Sri Lanka, for Sri Lanka
               </p>
-              <p className="mt-1 text-[11px] leading-snug text-slate-600">
+              <p className="mt-1 text-[11px] leading-snug text-theme-body">
                 Aligned with Government Procurement Guidelines, ICTAD standards and the e-Procurement (eFM) ecosystem.
               </p>
             </div>
@@ -74,11 +74,11 @@ export default function Footer() {
 
           {COLUMNS.map((col) => (
             <nav key={col.title} className="lg:col-span-2" aria-label={col.title}>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">{col.title}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-theme-muted">{col.title}</p>
               <ul className="mt-3.5 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className="text-[13px] font-medium text-slate-600 transition-colors hover:text-[var(--tw-accent-text)]">
+                    <a href={l.href} className="text-[13px] font-medium text-theme-body transition-colors hover:text-[var(--tw-accent-text)]">
                       {l.label}
                     </a>
                   </li>
@@ -89,25 +89,25 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">Talk to us</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-theme-muted">Talk to us</p>
             <ul className="mt-3.5 space-y-3 text-[13px]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tw-accent-text)]" strokeWidth={1.8} />
-                <span className="text-slate-600">Level 14, West Tower,<br />World Trade Center,<br />Echelon Square, Colombo 01</span>
+                <span className="text-theme-body">Level 14, West Tower,<br />World Trade Center,<br />Echelon Square, Colombo 01</span>
               </li>
               <li>
-                <a href="tel:+94117542090" className="flex items-center gap-2.5 text-slate-600 transition-colors hover:text-[var(--tw-accent-text)]">
+                <a href="tel:+94117542090" className="flex items-center gap-2.5 text-theme-body transition-colors hover:text-[var(--tw-accent-text)]">
                   <Phone className="h-4 w-4 shrink-0 text-[var(--tw-accent-text)]" strokeWidth={1.8} /> +94 11 754 2090
                 </a>
               </li>
               <li>
-                <a href="mailto:hello@tenderwise.lk" className="flex items-center gap-2.5 text-slate-600 transition-colors hover:text-[var(--tw-accent-text)]">
+                <a href="mailto:hello@tenderwise.lk" className="flex items-center gap-2.5 text-theme-body transition-colors hover:text-[var(--tw-accent-text)]">
                   <Mail className="h-4 w-4 shrink-0 text-[var(--tw-accent-text)]" strokeWidth={1.8} /> hello@tenderwise.lk
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tw-accent-text)]" strokeWidth={1.8} />
-                <span className="text-slate-600">Mon–Sat, 8:00–19:00 IST<br /><span className="text-slate-400">24/7 priority line for Enterprise</span></span>
+                <span className="text-theme-body">Mon–Sat, 8:00–19:00 IST<br /><span className="text-theme-muted">24/7 priority line for Enterprise</span></span>
               </li>
             </ul>
             <a href="#cta" className="group mt-5 inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--tw-accent-text)] transition-colors hover:opacity-80">
@@ -118,7 +118,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-stone-soft py-6 text-[11px] text-slate-400 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-stone-soft py-6 text-[11px] text-theme-muted sm:flex-row">
           <p>© 2026 TenderWise (Pvt) Ltd. All rights reserved. · Registered in Sri Lanka · BRC 00284713</p>
           <nav className="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Legal">
             {["Terms of Service", "Privacy Policy", "Security & Responsible AI", "Data Processing"].map((l) => (

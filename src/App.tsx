@@ -28,7 +28,7 @@ function MainContent() {
   });
 
   return (
-    <div className="min-h-screen bg-paper font-sans text-navy-900 antialiased transition-colors duration-300">
+    <div className="min-h-screen bg-paper font-sans text-theme-title antialiased transition-colors duration-300">
 
       {/* Dynamic theme reading-progress bar */}
       <motion.div

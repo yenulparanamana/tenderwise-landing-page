@@ -20,7 +20,7 @@ export default function Logo({
       <span className="leading-none">
         <span
           className={`block font-display text-[21px] font-semibold tracking-tight ${
-            onDark ? "text-white" : "text-navy-900"
+            onDark ? "text-white" : "text-theme-title"
           }`}
         >
           Tender
@@ -32,7 +32,7 @@ export default function Logo({
         {/* Brand subtitle */}
         <span
           className={`mt-1 block text-[9px] font-semibold uppercase tracking-[0.18em] ${
-            onDark ? "text-white/45" : "text-navy-900/60"
+            onDark ? "text-white/70" : "text-theme-muted"
           }`}
         >
           Tender Intelligence

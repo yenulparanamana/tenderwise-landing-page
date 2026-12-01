@@ -16,21 +16,21 @@ export default function Solution() {
       </div>
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[var(--tw-accent-text)]">The TenderWise way</p>
-        <p className="mx-auto mt-4 max-w-3xl text-balance text-center font-display text-2xl font-medium leading-snug text-navy-900 sm:text-[34px]">
+        <p className="mx-auto mt-4 max-w-3xl text-balance text-center font-display text-2xl font-medium leading-snug text-theme-title sm:text-[34px]">
           Not a tender listing site. <span className="italic text-[var(--tw-accent-text)]">An intelligent desk</span> that carries you from first page to final submission.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
           {STEPS.map(({ Icon, word, note }, i) => (
-            <div key={word} className="group flex items-start gap-4 rounded-2xl border border-stone-soft bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[var(--tw-accent-primary)]/45">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 transition-colors duration-300 group-hover:bg-navy-800">
+            <div key={word} className="group flex items-start gap-4 rounded-2xl border border-stone-soft bg-theme-surface p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[var(--tw-accent-primary)]/45">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-theme-inverse transition-colors duration-300 group-hover:bg-theme-inverse-hover">
                 <Icon className="h-5.5 w-5.5 text-white" strokeWidth={1.7} />
               </span>
               <span>
                 <span className="flex items-baseline gap-2">
-                  <span className="text-[10px] font-bold text-slate-300 tabular">0{i + 1}</span>
-                  <span className="font-display text-lg font-semibold text-navy-900">{word}</span>
+                  <span className="text-[10px] font-bold text-theme-muted tabular">0{i + 1}</span>
+                  <span className="font-display text-lg font-semibold text-theme-title">{word}</span>
                 </span>
-                <span className="mt-1.5 block text-[12px] leading-relaxed text-slate-600">{note}</span>
+                <span className="mt-1.5 block text-[12px] leading-relaxed text-theme-body">{note}</span>
               </span>
             </div>
           ))}

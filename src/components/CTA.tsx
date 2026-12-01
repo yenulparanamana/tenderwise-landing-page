@@ -28,11 +28,11 @@ export default function CTA() {
       </div>
 
       <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-        <span className="inline-flex items-center gap-2 rounded-full border border-stone-soft bg-white/85 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--tw-accent-text)] shadow-sm backdrop-blur">
+        <span className="inline-flex items-center gap-2 rounded-full border border-stone-soft bg-theme-surface/85 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--tw-accent-text)] shadow-sm backdrop-blur">
           <Sparkles className="h-3.5 w-3.5" /> Free · No credit card · 2 minutes
         </span>
 
-        <h2 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-medium leading-[1.08] text-navy-900 sm:text-6xl">
+        <h2 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-medium leading-[1.08] text-theme-title sm:text-6xl">
           Your next tender is waiting.
           <br />
           <span
@@ -47,16 +47,16 @@ export default function CTA() {
           </span>
         </h2>
 
-        <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-slate-600">
+        <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-theme-body">
           Upload one tender pack and see your eligibility verdicts, missing evidence and personalised action plan — free, in minutes. Your documents stay yours, always.
         </p>
 
         {done ? (
-          <div className="mx-auto mt-9 max-w-md rounded-2xl border border-emerald-600/25 bg-emerald-50 p-6 shadow-card" role="status">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" strokeWidth={1.6} />
-            <p className="mt-3 font-display text-xl font-semibold text-navy-900">Welcome to the bid-ready side.</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
-              We&rsquo;ve sent your secure workspace link to <span className="font-semibold text-emerald-700">{email.trim()}</span>. Upload your first tender pack and your analysis starts within minutes.
+          <div className="mx-auto mt-9 max-w-md rounded-2xl border border-theme-success/25 bg-theme-success-soft p-6 shadow-card" role="status">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-theme-success" strokeWidth={1.6} />
+            <p className="mt-3 font-display text-xl font-semibold text-theme-title">Welcome to the bid-ready side.</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-theme-body">
+              We&rsquo;ve sent your secure workspace link to <span className="font-semibold text-theme-success">{email.trim()}</span>. Upload your first tender pack and your analysis starts within minutes.
             </p>
             <button
               onClick={() => { setDone(false); setEmail(""); }}
@@ -77,7 +77,7 @@ export default function CTA() {
               placeholder="you@company.lk"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "cta-email-error" : undefined}
-              className="h-14 flex-1 rounded-md border border-navy-900/15 bg-white px-5 text-[15px] font-medium text-navy-900 placeholder-slate-400 shadow-sm transition-colors focus:border-[var(--tw-accent-primary)] focus:bg-white focus:outline-none"
+              className="h-14 flex-1 rounded-md border border-theme-border-strong bg-theme-surface px-5 text-[15px] font-medium text-theme-title placeholder-theme-muted shadow-sm transition-colors focus:border-[var(--tw-accent-primary)] focus:bg-theme-surface focus:outline-none"
             />
             <button
               type="submit"
@@ -88,9 +88,9 @@ export default function CTA() {
             </button>
           </form>
         )}
-        {error && !done && <p id="cta-email-error" role="alert" className="mt-2.5 text-[12px] font-semibold text-red-600">{error}</p>}
+        {error && !done && <p id="cta-email-error" role="alert" className="mt-2.5 text-[12px] font-semibold text-theme-danger">{error}</p>}
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-medium text-slate-500">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-medium text-theme-muted">
           <span className="inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-[var(--tw-accent-text)]" /> Documents never used to train public AI</span>
           <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[var(--tw-accent-text)]" /> Explainable, clause-cited verdicts</span>
           <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-[var(--tw-accent-text)]" /> Cancel anytime · LKR invoicing</span>

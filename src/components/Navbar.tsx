@@ -59,14 +59,14 @@ export default function Navbar() {
         <nav
           aria-label="Primary navigation"
           className={`hidden shrink-0 items-center justify-center gap-0.5
-            rounded-full border border-white/60
-            bg-white/70 p-1.5
+            rounded-full border border-stone-soft
+            bg-theme-surface/70 p-1.5
             shadow-[0_8px_32px_rgba(0,0,0,0.08)]
             backdrop-blur-2xl transition-all duration-300
             lg:flex
             ${
               scrolled
-                ? "bg-white/85 shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
+                ? "bg-theme-surface/85 shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
                 : ""
             }`}
         >
@@ -83,14 +83,14 @@ export default function Navbar() {
                   text-[12.5px] font-medium transition-colors duration-300
                   ${
                     isActive
-                      ? "text-navy-900"
-                      : "text-slate-600 hover:text-navy-900"
+                      ? "text-theme-title"
+                      : "text-theme-body hover:text-theme-title"
                   }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="active-nav-pill"
-                    className="absolute inset-0 rounded-full bg-white shadow-sm"
+                    className="absolute inset-0 rounded-full bg-theme-surface shadow-sm"
                     transition={{
                       type: "spring",
                       stiffness: 380,
@@ -133,8 +133,8 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           className="grid h-11 w-11 place-items-center rounded-full
-            bg-white/80 text-navy-900 shadow-sm backdrop-blur-xl
-            transition-colors hover:bg-white lg:hidden"
+            bg-theme-surface/80 text-theme-title shadow-sm backdrop-blur-xl
+            transition-colors hover:bg-theme-surface lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -153,7 +153,7 @@ export default function Navbar() {
           <>
             {/* Background overlay */}
             <motion.div
-              className="fixed inset-0 z-40 bg-navy-900/25
+              className="fixed inset-0 z-40 bg-black/40
                 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -164,8 +164,8 @@ export default function Navbar() {
             {/* Mobile menu panel */}
             <motion.div
               className="absolute inset-x-4 top-[76px] z-50
-                rounded-2xl border border-white/60
-                bg-white/90 px-5 pb-6 pt-3
+                rounded-2xl border border-stone-soft
+                bg-theme-surface/90 px-5 pb-6 pt-3
                 shadow-xl backdrop-blur-2xl lg:hidden"
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -191,7 +191,7 @@ export default function Navbar() {
                     }}
                     className="flex items-center justify-between
                       border-b border-stone-soft py-4 text-sm
-                      font-medium text-navy-800 transition-colors
+                      font-medium text-theme-title transition-colors
                       hover:text-[var(--tw-accent-text)]"
                   >
                     <span>{link.label}</span>
@@ -201,7 +201,7 @@ export default function Navbar() {
 
               {/* Mobile theme selector */}
               <div className="mt-5 flex items-center justify-between">
-                <span className="text-sm font-medium text-navy-800">
+                <span className="text-sm font-medium text-theme-title">
                   Appearance
                 </span>
 
@@ -221,7 +221,7 @@ export default function Navbar() {
                 <ArrowRight className="h-4 w-4" />
               </a>
 
-              <p className="mt-3 text-center text-[11px] text-slate-500">
+              <p className="mt-3 text-center text-[11px] text-theme-muted">
                 No credit card required · 14-day free trial
               </p>
             </motion.div>

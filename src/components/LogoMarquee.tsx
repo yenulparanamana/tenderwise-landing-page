@@ -62,6 +62,7 @@ export default function LogoMarquee() {
           ))}
         </div>
 
+        {/* Statistics */}
         <div className="mt-10 grid grid-cols-2 gap-y-6 border-t border-stone-soft pt-8 sm:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="text-center sm:text-left">

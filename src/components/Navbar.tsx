@@ -36,7 +36,7 @@ export default function Navbar() {
     };
   }, []);
 
-  // Prevent background scrolling when mobile menu is open
+  // Prevent background scrolling when mobile/tablet menu is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
 
@@ -45,10 +45,24 @@ export default function Navbar() {
     };
   }, [open]);
 
+  // Close menu when switching to desktop layout
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-5 sm:pt-7">
-
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3">
 
         {/* Logo */}
         <div className="shrink-0 lg:mr-1 xl:mr-3">
@@ -57,17 +71,15 @@ export default function Navbar() {
 
         {/* Desktop floating pill navigation */}
         <nav
-          aria-label="Primary navigation"
-          className={`hidden shrink-0 items-center justify-center gap-0.5
-            rounded-full border border-stone-soft
-            bg-theme-surface/70 p-1.5
-            shadow-[0_8px_32px_rgba(0,0,0,0.08)]
-            backdrop-blur-2xl transition-all duration-300
-            lg:flex
-            ${
-              scrolled
-                ? "bg-theme-surface/85 shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
-                : ""
+          className={`hidden shrink-0 items-center justify-center gap-1
+                        rounded-full border border-white/60
+                        bg-white/70 p-1.5
+                        shadow-[0_8px_32px_rgba(0,0,0,0.08)]
+                        backdrop-blur-2xl transition-all duration-300
+                        lg:flex
+            ${scrolled
+              ? "bg-white/85 shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
+              : ""
             }`}
         >
           {LINKS.map((link) => {
@@ -79,12 +91,11 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setActive(link.href)}
                 className={`relative inline-flex items-center gap-1.5
-                  whitespace-nowrap rounded-full px-3 py-2.5
+                  whitespace-nowrap rounded-full px-3.5 py-2.5
                   text-[12.5px] font-medium transition-colors duration-300
-                  ${
-                    isActive
-                      ? "text-theme-title"
-                      : "text-theme-body hover:text-theme-title"
+                  ${isActive
+                    ? "text-navy-900"
+                    : "text-slate-600 hover:text-navy-900"
                   }`}
               >
                 {isActive && (
@@ -107,8 +118,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA buttons */}
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+        {/* Desktop controls */}
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
 
           {/* Light / Dark theme selector */}
           <ThemeToggle />
@@ -118,7 +129,7 @@ export default function Navbar() {
             href="#cta"
             className="theme-accent-btn group inline-flex shrink-0
               items-center justify-center gap-1.5 whitespace-nowrap
-              rounded-full px-3.5 py-2.5 text-[12px] font-bold
+              rounded-full px-4 py-3 text-[12px] font-bold
               transition-all duration-300"
           >
             Start free assessment
@@ -130,14 +141,17 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Tablet and mobile menu button */}
         <button
-          className="grid h-11 w-11 place-items-center rounded-full
-            bg-theme-surface/80 text-theme-title shadow-sm backdrop-blur-xl
-            transition-colors hover:bg-theme-surface lg:hidden"
+          type="button"
+          className="grid h-11 w-11 shrink-0 place-items-center
+            rounded-full bg-white/80 text-navy-900
+            shadow-sm backdrop-blur-xl
+            transition-colors hover:bg-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? (
             <X className="h-6 w-6" />
@@ -147,7 +161,7 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile navigation */}
+      {/* Tablet and mobile navigation */}
       <AnimatePresence>
         {open && (
           <>
@@ -161,11 +175,13 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             />
 
-            {/* Mobile menu panel */}
+            {/* Navigation panel */}
             <motion.div
+              id="mobile-navigation"
               className="absolute inset-x-4 top-[76px] z-50
-                rounded-2xl border border-stone-soft
-                bg-theme-surface/90 px-5 pb-6 pt-3
+                max-h-[calc(100dvh-100px)] overflow-y-auto
+                rounded-2xl border border-white/60
+                bg-white/90 px-5 pb-6 pt-3
                 shadow-xl backdrop-blur-2xl lg:hidden"
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -175,8 +191,7 @@ export default function Navbar() {
                 ease: "easeOut",
               }}
             >
-
-              {/* Mobile navigation links */}
+              {/* Navigation links */}
               <nav
                 className="flex flex-col"
                 aria-label="Mobile navigation"
@@ -199,7 +214,7 @@ export default function Navbar() {
                 ))}
               </nav>
 
-              {/* Mobile theme selector */}
+              {/* Mobile / tablet theme selector */}
               <div className="mt-5 flex items-center justify-between">
                 <span className="text-sm font-medium text-theme-title">
                   Appearance
@@ -208,7 +223,7 @@ export default function Navbar() {
                 <ThemeToggle />
               </div>
 
-              {/* Mobile CTA */}
+              {/* Mobile / tablet CTA */}
               <a
                 href="#cta"
                 onClick={() => setOpen(false)}

@@ -72,8 +72,7 @@ export default function Hero() {
         <div className="absolute -left-40 top-40 h-[480px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,130,190,0.12),transparent_65%)]" />
         <div className="absolute -right-44 bottom-0 h-[480px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,var(--tw-glow),transparent_70%)]" />
       </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-[110px] sm:px-6 sm:pt-[124px] lg:px-8 lg:pb-24">
+<div className="relative mx-auto max-w-7xl px-4 pb-16 pt-[140px] sm:px-6 sm:pt-[150px] lg:px-8 lg:pt-[124px] lg:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
           {/* ---------- Copy ---------- */}
           <motion.div variants={container} initial="hidden" animate="show" className="max-w-2xl">
@@ -91,8 +90,8 @@ export default function Hero() {
             </motion.div>
 
             <motion.h1
-                variants={item}
-                className="text-balance font-hero text-[42px] font-medium not-not-italic leading-[1.06] tracking-[-0.025em] text-theme-title sm:text-6xl xl:text-[66px]"
+              variants={item}
+              className="text-balance font-display text-[42px] font-medium leading-[1.08] tracking-[-0.01em] text-navy-900 sm:text-5xl lg:text-6xl xl:text-[66px]"
             >
               Read every requirement.
               <br />

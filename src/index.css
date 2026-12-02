@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
 :root, [data-theme="warm"] {
+  color-scheme: light;
+  --tw-border-strong: #64748B;
+  --tw-status-success: #047857;
+  --tw-status-success-bg: #E7F6EE;
+  --tw-status-warning: #92400E;
+  --tw-status-warning-bg: #FDF3E3;
+  --tw-status-danger: #B91C1C;
+  --tw-status-danger-bg: #FDECEA;
+  --tw-status-info: #0369A1;
+  --tw-status-info-bg: #EEF3FE;
+  --tw-success-fill: #047857;
+  --tw-inverse-bg: #0A1D33;
+  --tw-inverse-hover: #112A44;
+  --tw-on-inverse: #FFFFFF;
+  --tw-score-track: rgba(10, 29, 51, 0.08);
   --tw-bg-main: #FBFAF7;
   --tw-bg-subtle: #F3F1E9;
   --tw-bg-surface: #FFFFFF;
@@ -105,6 +120,21 @@
 
 /* ---------- TenderWise Dark Mode ---------- */
 [data-theme="dark"] {
+  color-scheme: dark;
+  --tw-border-strong: #64748B;
+  --tw-status-success: #86EFAC;
+  --tw-status-success-bg: #123B30;
+  --tw-status-warning: #FCD34D;
+  --tw-status-warning-bg: #3D2E19;
+  --tw-status-danger: #FCA5A5;
+  --tw-status-danger-bg: #43272B;
+  --tw-status-info: #7DD3FC;
+  --tw-status-info-bg: #153A50;
+  --tw-success-fill: #047857;
+  --tw-inverse-bg: #1F4061;
+  --tw-inverse-hover: #284C70;
+  --tw-on-inverse: #FFFFFF;
+  --tw-score-track: rgba(203, 213, 225, 0.18);
   --tw-bg-main: #081522;
   --tw-bg-subtle: #0D2032;
   --tw-bg-surface: #112A40;
@@ -134,12 +164,12 @@
   --tw-hero-gradient-3: #142B40;
 }
 
-
-
-
 @theme {
-  --font-display: "Fraunces", "Georgia", serif;
+  --font-display: "Newsreader", "Georgia", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: "Newsreader", "Georgia", serif;
+
+
 
   /* Deep navy scale */
   --color-ink-950: #050f1e;
@@ -158,11 +188,6 @@
   --color-gold-600: #b3853d;
   --color-gold-700: #8f6a2c;
 
-  /* Paper neutrals */
-  --color-paper: var(--tw-bg-main);
-  --color-mist: var(--tw-bg-subtle);
-  --color-stone-soft: var(--tw-border-color);
-
   /* Semantic */
   --color-verified: #1f9d66;
   --color-verified-soft: #e7f6ee;
@@ -176,6 +201,31 @@
   --shadow-card: 0 1px 2px rgba(8, 26, 46, 0.05), 0 12px 32px -12px rgba(8, 26, 46, 0.12);
   --shadow-lift: 0 2px 4px rgba(8, 26, 46, 0.06), 0 24px 48px -20px rgba(8, 26, 46, 0.22);
   --shadow-gold: 0 10px 30px -10px var(--tw-glow);
+}
+
+/* Semantic Tailwind utilities: use roles, not fixed palette colours. */
+@theme inline {
+  --color-paper: var(--tw-bg-main);
+  --color-mist: var(--tw-bg-subtle);
+  --color-stone-soft: var(--tw-border-color);
+  --color-theme-title: var(--tw-text-title);
+  --color-theme-body: var(--tw-text-body);
+  --color-theme-muted: var(--tw-text-muted);
+  --color-theme-surface: var(--tw-bg-surface);
+  --color-theme-border-strong: var(--tw-border-strong);
+  --color-theme-accent: var(--tw-accent-text);
+  --color-theme-inverse: var(--tw-inverse-bg);
+  --color-theme-inverse-hover: var(--tw-inverse-hover);
+  --color-theme-on-inverse: var(--tw-on-inverse);
+  --color-theme-success: var(--tw-status-success);
+  --color-theme-success-soft: var(--tw-status-success-bg);
+  --color-theme-success-fill: var(--tw-success-fill);
+  --color-theme-warning: var(--tw-status-warning);
+  --color-theme-warning-soft: var(--tw-status-warning-bg);
+  --color-theme-danger: var(--tw-status-danger);
+  --color-theme-danger-soft: var(--tw-status-danger-bg);
+  --color-theme-info: var(--tw-status-info);
+  --color-theme-info-soft: var(--tw-status-info-bg);
 }
 
 html {
@@ -364,5 +414,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   html { scroll-behavior: auto; }
   .animate-marquee, .animate-float, .animate-float-soft, .animate-scan, .animate-shimmer, .animate-spin-slow {
     animation: none !important;
+  }
+}
+
+/* Keep emphasized text upright */
+@layer base {
+  em,
+  i {
+    font-style: normal;
   }
 }

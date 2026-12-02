@@ -60,14 +60,14 @@ export default function Testimonials() {
           <p className="flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--tw-accent-text)]">
             <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Customer stories <span className="h-px w-8 bg-[var(--tw-accent-primary)]" />
           </p>
-          <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-navy-900 sm:text-5xl">
-            Sri Lankan SMEs, <span className="italic text-[var(--tw-accent-text)]">winning with evidence</span>
+          <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title sm:text-5xl">
+            Sri Lankan SMEs, <span className="not-italic text-[var(--tw-accent-text)]">winning with evidence</span>
           </h2>
         </div>
 
         <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-12 lg:items-center">
           {/* Big quote panel */}
-          <div className="relative overflow-hidden rounded-3xl border border-stone-soft bg-white p-8 shadow-card sm:p-10 lg:col-span-8">
+          <div className="relative overflow-hidden rounded-3xl border border-stone-soft bg-theme-surface p-8 shadow-card sm:p-10 lg:col-span-8">
             <span
               className="absolute inset-x-0 top-0 h-1"
               style={{ background: "linear-gradient(to right, var(--tw-accent-dark), var(--tw-accent-primary), var(--tw-accent-light))" }}
@@ -93,15 +93,15 @@ export default function Testimonials() {
                     />
                   ))}
                 </div>
-                <blockquote className="mt-5 min-h-[132px] text-balance font-display text-[19px] font-medium leading-[1.45] text-navy-900 sm:text-[23px]">
+                <blockquote className="mt-5 min-h-[132px] text-balance font-display text-[19px] font-medium leading-[1.45] text-theme-title sm:text-[23px]">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-stone-soft pt-6">
                   <div className="flex items-center gap-4">
                     <span className="grid h-14 w-14 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: t.color }}>{t.initials}</span>
                     <div>
-                      <p className="text-[15px] font-bold text-navy-900">{t.name}</p>
-                      <p className="text-[11px] font-medium text-slate-500">{t.role} · {t.company}</p>
+                      <p className="text-[15px] font-bold text-theme-title">{t.name}</p>
+                      <p className="text-[11px] font-medium text-theme-muted">{t.role} · {t.company}</p>
                     </div>
                   </div>
                   <span className="rounded-full border border-[var(--tw-accent-soft-border)] bg-[var(--tw-accent-soft)] px-3.5 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-[var(--tw-accent-text)]">
@@ -120,7 +120,7 @@ export default function Testimonials() {
                     aria-label={`Show ${item.name}'s story`}
                     onClick={() => setIndex(i)}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === index ? "w-8 bg-[var(--tw-accent-primary)]" : "w-3 bg-navy-900/15 hover:bg-navy-900/30"
+                      i === index ? "w-8 bg-[var(--tw-accent-primary)]" : "w-3 bg-theme-title/15 hover:bg-theme-title/30"
                     }`}
                   />
                 ))}
@@ -129,14 +129,14 @@ export default function Testimonials() {
                 <button
                   onClick={() => setIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
                   aria-label="Previous testimonial"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-stone-soft bg-white text-slate-500 transition-colors hover:border-[var(--tw-accent-primary)] hover:text-[var(--tw-accent-text)]"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-stone-soft bg-theme-surface text-theme-muted transition-colors hover:border-[var(--tw-accent-primary)] hover:text-[var(--tw-accent-text)]"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   onClick={() => setIndex((i) => (i + 1) % TESTIMONIALS.length)}
                   aria-label="Next testimonial"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-stone-soft bg-white text-slate-500 transition-colors hover:border-[var(--tw-accent-primary)] hover:text-[var(--tw-accent-text)]"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-stone-soft bg-theme-surface text-theme-muted transition-colors hover:border-[var(--tw-accent-primary)] hover:text-[var(--tw-accent-text)]"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -152,9 +152,9 @@ export default function Testimonials() {
               { n: "LKR 38B+", d: "in evaluated bid value assessed through the platform since 2023" },
               { n: "71%", d: "average cut in bid-preparation time reported by Growth customers" },
             ].map((s) => (
-              <div key={s.n} className="flex items-baseline gap-4 rounded-2xl border border-stone-soft bg-white p-5 shadow-card transition-transform duration-300 hover:translate-x-1.5">
+              <div key={s.n} className="flex items-baseline gap-4 rounded-2xl border border-stone-soft bg-theme-surface p-5 shadow-card transition-transform duration-300 hover:translate-x-1.5">
                 <span className="font-display text-[30px] font-semibold leading-none text-[var(--tw-accent-text)] tabular">{s.n}</span>
-                <span className="text-[11px] font-medium leading-snug text-slate-600">{s.d}</span>
+                <span className="text-[11px] font-medium leading-snug text-theme-body">{s.d}</span>
               </div>
             ))}
           </div>

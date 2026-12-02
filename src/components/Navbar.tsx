@@ -101,7 +101,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="active-nav-pill"
-                    className="absolute inset-0 rounded-full bg-white shadow-sm"
+                    className="absolute inset-0 rounded-full bg-theme-surface shadow-sm"
                     transition={{
                       type: "spring",
                       stiffness: 380,
@@ -167,7 +167,7 @@ export default function Navbar() {
           <>
             {/* Background overlay */}
             <motion.div
-              className="fixed inset-0 z-40 bg-navy-900/25
+              className="fixed inset-0 z-40 bg-black/40
                 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -206,7 +206,7 @@ export default function Navbar() {
                     }}
                     className="flex items-center justify-between
                       border-b border-stone-soft py-4 text-sm
-                      font-medium text-navy-800 transition-colors
+                      font-medium text-theme-title transition-colors
                       hover:text-[var(--tw-accent-text)]"
                   >
                     <span>{link.label}</span>
@@ -216,7 +216,7 @@ export default function Navbar() {
 
               {/* Mobile / tablet theme selector */}
               <div className="mt-5 flex items-center justify-between">
-                <span className="text-sm font-medium text-navy-800">
+                <span className="text-sm font-medium text-theme-title">
                   Appearance
                 </span>
 
@@ -236,7 +236,7 @@ export default function Navbar() {
                 <ArrowRight className="h-4 w-4" />
               </a>
 
-              <p className="mt-3 text-center text-[11px] text-slate-500">
+              <p className="mt-3 text-center text-[11px] text-theme-muted">
                 No credit card required · 14-day free trial
               </p>
             </motion.div>

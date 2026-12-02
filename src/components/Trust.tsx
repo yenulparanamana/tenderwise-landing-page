@@ -34,33 +34,33 @@ export default function Trust() {
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--tw-accent-text)]">
               <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Trust & responsible AI
             </p>
-            <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-navy-900">
-              AI you can defend in <span className="italic text-[var(--tw-accent-text)]">the boardroom</span>
+            <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title">
+              AI you can defend in <span className="not-italic text-[var(--tw-accent-text)]">the boardroom</span>
             </h2>
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-theme-body">
               Government tenders demand accountability. TenderWise is engineered so every recommendation is traceable, every verdict is explainable, and every human stays in charge.
             </p>
             <div className="mt-6 rounded-2xl border border-stone-soft bg-mist p-4">
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">Our responsible-AI pledge</p>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-slate-600">TenderWise assists judgement — it does not replace it. Where confidence is low, we say so, route to a human, and show our work.</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-theme-muted">Our responsible-AI pledge</p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-theme-body">TenderWise assists judgement — it does not replace it. Where confidence is low, we say so, route to a human, and show our work.</p>
             </div>
           </div>
 
           <div className="lg:col-span-8">
             <div className="grid gap-4 sm:grid-cols-2">
               {PILLARS.map(({ Icon, title, body }) => (
-                <div key={title} className="group rounded-2xl border border-stone-soft bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[var(--tw-accent-primary)]/50 hover:shadow-lift">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-navy-900">
+                <div key={title} className="group rounded-2xl border border-stone-soft bg-theme-surface p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[var(--tw-accent-primary)]/50 hover:shadow-lift">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-theme-inverse">
                     <Icon className="h-5.5 w-5.5 text-white" strokeWidth={1.6} />
                   </span>
-                  <h3 className="mt-4 font-display text-[18px] font-semibold text-navy-900">{title}</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">{body}</p>
+                  <h3 className="mt-4 font-display text-[18px] font-semibold text-theme-title">{title}</h3>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-theme-body">{body}</p>
                 </div>
               ))}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               {BADGES.map((b) => (
-                <span key={b} className="inline-flex items-center gap-1.5 rounded-full border border-stone-soft bg-white px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-slate-600">
+                <span key={b} className="inline-flex items-center gap-1.5 rounded-full border border-stone-soft bg-theme-surface px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-theme-body">
                   <BadgeCheck className="h-3.5 w-3.5 text-[var(--tw-accent-text)]" strokeWidth={2} /> {b}
                 </span>
               ))}

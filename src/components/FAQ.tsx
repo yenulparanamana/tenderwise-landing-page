@@ -48,15 +48,15 @@ export default function FAQ() {
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--tw-accent-text)]">
               <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> FAQ
             </p>
-            <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-navy-900">
-              Asked by Sri Lanka&rsquo;s <span className="italic text-[var(--tw-accent-text)]">most careful bidders</span>
+            <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title">
+              Asked by Sri Lanka&rsquo;s <span className="not-italic text-[var(--tw-accent-text)]">most careful bidders</span>
             </h2>
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-theme-body">
               Everything about security, accuracy, LKR pricing and local procurement practice. Still curious? Our team answers within one business day.
             </p>
             <a
               href="#cta"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[var(--tw-accent-soft-border)] bg-[var(--tw-accent-soft)] px-5 py-3.5 text-[13px] font-bold text-navy-900 transition-all hover:bg-white"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[var(--tw-accent-soft-border)] bg-[var(--tw-accent-soft)] px-5 py-3.5 text-[13px] font-bold text-theme-title transition-all hover:bg-theme-surface"
             >
               <MessageCircleQuestion className="h-5 w-5 text-[var(--tw-accent-text)]" strokeWidth={1.8} />
               Chat with a tender specialist
@@ -64,7 +64,7 @@ export default function FAQ() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="divide-y divide-stone-soft overflow-hidden rounded-2xl border border-stone-soft bg-white shadow-card">
+            <div className="divide-y divide-stone-soft overflow-hidden rounded-2xl border border-stone-soft bg-theme-surface shadow-card">
               {FAQS.map((item, i) => {
                 const isOpen = open === i;
                 return (
@@ -76,8 +76,8 @@ export default function FAQ() {
                       id={`faq-button-${i}`}
                       className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left transition-colors hover:bg-mist/60 sm:px-7"
                     >
-                      <span className={`text-[15px] font-semibold leading-snug transition-colors ${isOpen ? "text-navy-900" : "text-slate-700"}`}>{item.q}</span>
-                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-300 ${isOpen ? "rotate-180 border-[var(--tw-accent-primary)] bg-[var(--tw-accent-primary)] text-[var(--tw-btn-text)]" : "border-stone-soft text-slate-400"}`}>
+                      <span className={`text-[15px] font-semibold leading-snug transition-colors ${isOpen ? "text-theme-title" : "text-theme-body"}`}>{item.q}</span>
+                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-300 ${isOpen ? "rotate-180 border-[var(--tw-accent-primary)] bg-[var(--tw-accent-primary)] text-[var(--tw-btn-text)]" : "border-stone-soft text-theme-muted"}`}>
                         <ChevronDown className="h-4 w-4" strokeWidth={2.2} />
                       </span>
                     </button>
@@ -93,7 +93,7 @@ export default function FAQ() {
                           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="border-t border-stone-soft bg-mist/40 px-6 pb-6 pt-4 text-[13.5px] leading-relaxed text-slate-600 sm:px-7">{item.a}</p>
+                          <p className="border-t border-stone-soft bg-mist/40 px-6 pb-6 pt-4 text-[13.5px] leading-relaxed text-theme-body sm:px-7">{item.a}</p>
                         </motion.div>
                       )}
                     </AnimatePresence>

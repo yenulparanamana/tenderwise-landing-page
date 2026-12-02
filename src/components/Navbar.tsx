@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
-
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -67,8 +66,8 @@ export default function Navbar() {
 
         {/* Logo */}
         <div className="shrink-0 lg:mr-1 xl:mr-3">
-          <Logo variant="dark" />
-        </div>
+  <Logo variant="dark" />
+</div>
 
         {/* Desktop floating pill navigation */}
         <nav

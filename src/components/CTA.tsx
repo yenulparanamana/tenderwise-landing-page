@@ -36,7 +36,7 @@ export default function CTA() {
           Your next tender is waiting.
           <br />
           <span
-            className="italic text-transparent"
+            className="not-italic text-transparent"
             style={{
               backgroundImage: "linear-gradient(115deg, var(--tw-accent-dark) 0%, var(--tw-accent-primary) 45%, var(--tw-accent-light) 100%)",
               WebkitBackgroundClip: "text",

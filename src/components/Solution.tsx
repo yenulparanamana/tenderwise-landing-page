@@ -17,7 +17,7 @@ export default function Solution() {
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[var(--tw-accent-text)]">The TenderWise way</p>
         <p className="mx-auto mt-4 max-w-3xl text-balance text-center font-display text-2xl font-medium leading-snug text-theme-title sm:text-[34px]">
-          Not a tender listing site. <span className="italic text-[var(--tw-accent-text)]">An intelligent desk</span> that carries you from first page to final submission.
+          Not a tender listing site. <span className="not-italic text-[var(--tw-accent-text)]">An intelligent desk</span> that carries you from first page to final submission.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
           {STEPS.map(({ Icon, word, note }, i) => (

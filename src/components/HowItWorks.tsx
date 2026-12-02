@@ -36,7 +36,7 @@ export default function HowItWorks() {
             <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> How it works <span className="h-px w-8 bg-[var(--tw-accent-primary)]" />
           </p>
           <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title sm:text-5xl">
-            First analysis in <span className="italic text-[var(--tw-accent-text)]">minutes</span>, not months
+            First analysis in <span className="not-italic text-[var(--tw-accent-text)]">minutes</span>, not months
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-theme-body">
             No consultants, no 60-page manuals. Three steps between your company and a fully assessed, action-planned, submission-ready bid.

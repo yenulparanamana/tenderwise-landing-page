@@ -41,7 +41,7 @@ export default function Problem() {
               <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> The problem
             </p>
             <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.12] tracking-tight text-theme-title sm:text-5xl">
-              Tenders shouldn&rsquo;t feel like <span className="italic text-[var(--tw-accent-text)]">decoding a foreign language.</span>
+              Tenders shouldn&rsquo;t feel like <span className="not-italic text-[var(--tw-accent-text)]">decoding a foreign language.</span>
             </h2>
             <p className="mt-5 max-w-md text-[16px] leading-relaxed text-theme-body">
               Sri Lanka&rsquo;s public and institutional procurement market is worth <strong className="font-semibold text-theme-title">over LKR 1.4 trillion a year</strong> —

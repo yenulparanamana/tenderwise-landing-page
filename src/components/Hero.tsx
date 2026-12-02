@@ -91,18 +91,18 @@ export default function Hero() {
             </motion.div>
 
             <motion.h1
-              variants={item}
-              className="text-balance font-display text-[42px] font-medium leading-[1.06] tracking-[-0.01em] text-theme-title sm:text-6xl xl:text-[66px]"
+                variants={item}
+                className="text-balance font-hero text-[42px] font-medium not-not-italic leading-[1.06] tracking-[-0.025em] text-theme-title sm:text-6xl xl:text-[66px]"
             >
               Read every requirement.
               <br />
               <span
-                className="italic text-transparent"
-                style={{
-                  backgroundImage: "linear-gradient(115deg, var(--tw-accent-dark) 0%, var(--tw-accent-primary) 45%, var(--tw-accent-light) 100%)",
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                }}
+                  className="not-not-italic text-transparent"
+                  style={{
+                    backgroundImage: "linear-gradient(115deg, var(--tw-accent-dark) 0%, var(--tw-accent-primary) 45%, var(--tw-accent-light) 100%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                  }}
               >
                 Bid with confidence.
               </span>

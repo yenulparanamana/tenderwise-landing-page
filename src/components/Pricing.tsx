@@ -69,7 +69,7 @@ export default function Pricing() {
             <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Pricing <span className="h-px w-8 bg-[var(--tw-accent-primary)]" />
           </p>
           <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title sm:text-5xl">
-            Less than <span className="italic text-[var(--tw-accent-text)]">one hour</span> of a consultant&rsquo;s fee
+            Less than <span className="not-italic text-[var(--tw-accent-text)]">one hour</span> of a consultant&rsquo;s fee
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-theme-body">
             Transparent LKR pricing. No setup fees, no seat traps, cancel anytime. A single disqualification avoided pays for a decade of Growth.

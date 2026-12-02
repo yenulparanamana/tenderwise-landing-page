@@ -48,7 +48,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-5 sm:pt-7">
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <div className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-4">
 
         {/* Logo */}
         <div className="shrink-0 lg:mr-1 xl:mr-3">

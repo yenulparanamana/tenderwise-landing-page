@@ -35,7 +35,7 @@ export default function Trust() {
               <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Trust & responsible AI
             </p>
             <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title">
-              AI you can defend in <span className="italic text-[var(--tw-accent-text)]">the boardroom</span>
+              AI you can defend in <span className="not-italic text-[var(--tw-accent-text)]">the boardroom</span>
             </h2>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-theme-body">
               Government tenders demand accountability. TenderWise is engineered so every recommendation is traceable, every verdict is explainable, and every human stays in charge.

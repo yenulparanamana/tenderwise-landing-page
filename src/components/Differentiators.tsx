@@ -82,11 +82,11 @@ export default function Differentiators() {
               <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Why TenderWise is different
             </p>
             <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight text-theme-title sm:text-5xl">
-              Three advantages <span className="italic text-[var(--tw-accent-text)]">no listing site</span> can offer
+              Three advantages <span className="not-italic text-[var(--tw-accent-text)]">no listing site</span> can offer
             </h2>
           </div>
           <p className="max-w-sm text-[14.5px] leading-relaxed text-theme-body lg:col-span-4 lg:justify-self-end">
-            Anyone can aggregate tender PDFs. Only TenderWise understands them — and understands <em className="text-theme-title">your company</em> well enough to judge, plan and adapt.
+            Anyone can aggregate tender PDFs. Only TenderWise understands them — and understands <em className="not-italic text-theme-title">your company</em> well enough to judge, plan and adapt.
           </p>
         </div>
 

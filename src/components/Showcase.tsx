@@ -87,7 +87,7 @@ export default function Showcase() {
             <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Product showcase <span className="h-px w-8 bg-[var(--tw-accent-primary)]" />
           </p>
           <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title sm:text-5xl">
-            Touch it — <span className="italic text-[var(--tw-accent-text)]">this is the real workspace</span>
+            Touch it — <span className="not-italic text-[var(--tw-accent-text)]">this is the real workspace</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-theme-body">
             Tick off the gap tasks below and watch the bid readiness re-score live — exactly how TenderWise behaves when your team closes a gap.

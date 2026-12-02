@@ -259,7 +259,7 @@ export default function Capabilities() {
             <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> The platform · Five modules <span className="h-px w-8 bg-[var(--tw-accent-primary)]" />
           </p>
           <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title sm:text-5xl">
-            One intelligent desk, from <span className="italic text-[var(--tw-accent-text)]">upload</span> to <span className="italic text-[var(--tw-accent-text)]">submission</span>
+            One intelligent desk, from <span className="not-italic text-[var(--tw-accent-text)]">upload</span> to <span className="not-italic text-[var(--tw-accent-text)]">submission</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-theme-body">
             Each module is powerful alone — together they form a closed loop: evidence in, understanding out, gaps into tasks, readiness re-scored continuously.

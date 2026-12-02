@@ -49,7 +49,7 @@ export default function FAQ() {
               <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> FAQ
             </p>
             <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title">
-              Asked by Sri Lanka&rsquo;s <span className="italic text-[var(--tw-accent-text)]">most careful bidders</span>
+              Asked by Sri Lanka&rsquo;s <span className="not-italic text-[var(--tw-accent-text)]">most careful bidders</span>
             </h2>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-theme-body">
               Everything about security, accuracy, LKR pricing and local procurement practice. Still curious? Our team answers within one business day.

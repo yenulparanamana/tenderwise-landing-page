@@ -61,7 +61,7 @@ export default function Testimonials() {
             <span className="h-px w-8 bg-[var(--tw-accent-primary)]" /> Customer stories <span className="h-px w-8 bg-[var(--tw-accent-primary)]" />
           </p>
           <h2 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.1] tracking-tight text-theme-title sm:text-5xl">
-            Sri Lankan SMEs, <span className="italic text-[var(--tw-accent-text)]">winning with evidence</span>
+            Sri Lankan SMEs, <span className="not-italic text-[var(--tw-accent-text)]">winning with evidence</span>
           </h2>
         </div>
 

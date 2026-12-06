@@ -9,7 +9,6 @@ const LINKS = [
   { label: "Platform", href: "#platform" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Showcase", href: "#showcase" },
-  { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
 

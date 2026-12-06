@@ -4,7 +4,6 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import LogoMarquee from "./components/LogoMarquee";
 import Problem from "./components/Problem";
 import Solution from "./components/Solution";
 import Capabilities from "./components/Capabilities";
@@ -12,8 +11,6 @@ import Differentiators from "./components/Differentiators";
 import HowItWorks from "./components/HowItWorks";
 import Showcase from "./components/Showcase";
 import Trust from "./components/Trust";
-import Testimonials from "./components/Testimonials";
-import Pricing from "./components/Pricing";
 import FAQ from "./components/FAQ";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
@@ -45,7 +42,6 @@ function MainContent() {
 
       <main>
         <Hero />
-        <LogoMarquee />
         <Problem />
         <Solution />
         <Capabilities />
@@ -53,8 +49,6 @@ function MainContent() {
         <HowItWorks />
         <Showcase />
         <Trust />
-        <Testimonials />
-        <Pricing />
         <FAQ />
         <CTA />
       </main>

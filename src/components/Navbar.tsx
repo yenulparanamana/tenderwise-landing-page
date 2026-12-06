@@ -74,11 +74,12 @@ export default function Navbar() {
           className={`hidden shrink-0 items-center justify-center gap-1
                         rounded-full border border-white/60
                         bg-white/70 p-1.5
+                        dark:border-white/10 dark:bg-navy-900/70
                         shadow-[0_8px_32px_rgba(0,0,0,0.08)]
                         backdrop-blur-2xl transition-all duration-300
                         lg:flex
             ${scrolled
-              ? "bg-white/85 shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
+              ? "bg-white/85 shadow-[0_10px_35px_rgba(0,0,0,0.12)] dark:bg-navy-900/85"
               : ""
             }`}
         >
@@ -94,8 +95,8 @@ export default function Navbar() {
                   whitespace-nowrap rounded-full px-3.5 py-2.5
                   text-[12.5px] font-medium transition-colors duration-300
                   ${isActive
-                    ? "text-navy-900"
-                    : "text-slate-600 hover:text-navy-900"
+                    ? "text-navy-900 dark:text-white"
+                    : "text-slate-600 hover:text-navy-900 dark:text-white/80 dark:hover:text-white"
                   }`}
               >
                 {isActive && (
@@ -146,8 +147,9 @@ export default function Navbar() {
           type="button"
           className="grid h-11 w-11 shrink-0 place-items-center
             rounded-full bg-white/80 text-navy-900
+            dark:bg-navy-900/80 dark:text-white
             shadow-sm backdrop-blur-xl
-            transition-colors hover:bg-white lg:hidden"
+            transition-colors hover:bg-white dark:hover:bg-navy-800 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -181,7 +183,7 @@ export default function Navbar() {
               className="absolute inset-x-4 top-[76px] z-50
                 max-h-[calc(100dvh-100px)] overflow-y-auto
                 rounded-2xl border border-white/60
-                bg-white/90 px-5 pb-6 pt-3
+                bg-white/90 dark:border-white/10 dark:bg-navy-900/95 px-5 pb-6 pt-3
                 shadow-xl backdrop-blur-2xl lg:hidden"
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -206,7 +208,7 @@ export default function Navbar() {
                     }}
                     className="flex items-center justify-between
                       border-b border-stone-soft py-4 text-sm
-                      font-medium text-theme-title transition-colors
+                      font-medium text-theme-title dark:text-white transition-colors
                       hover:text-[var(--tw-accent-text)]"
                   >
                     <span>{link.label}</span>
@@ -216,7 +218,7 @@ export default function Navbar() {
 
               {/* Mobile / tablet theme selector */}
               <div className="mt-5 flex items-center justify-between">
-                <span className="text-sm font-medium text-theme-title">
+                <span className="text-sm font-medium text-theme-title dark:text-white">
                   Appearance
                 </span>
 

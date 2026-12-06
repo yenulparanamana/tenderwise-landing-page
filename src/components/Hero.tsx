@@ -11,7 +11,6 @@ import {
   Sparkles,
   FileDiff,
   ListChecks,
-  Star,
 } from "lucide-react";
 
 const container = {
@@ -240,58 +239,6 @@ export default function Hero() {
                   <span>{t}</span>
                 </span>
               ))}
-            </motion.div>
-
-            {/* Social proof */}
-            <motion.div
-              variants={item}
-              className="mt-9 flex flex-wrap items-center gap-4 border-t border-stone-soft pt-6 sm:gap-5"
-            >
-              <div className="flex shrink-0 -space-x-2.5" aria-hidden="true">
-                {[
-                  { i: "NP", c: "#1f4061" },
-                  { i: "FR", c: "#3d2f5a" },
-                  { i: "DA", c: "#0f3a3a" },
-                  { i: "SK", c: "#4a2c2c" },
-                  { i: "+", c: "var(--tw-accent-primary)" },
-                ].map((a, idx) => (
-                  <span
-                    key={idx}
-                    className={`grid h-9 w-9 place-items-center rounded-full border-2 border-theme-surface text-[10px] font-bold shadow-sm ${
-                      idx === 4
-                        ? "text-[var(--tw-btn-text)]"
-                        : "text-white"
-                    }`}
-                    style={{ background: a.c }}
-                  >
-                    {a.i}
-                  </span>
-                ))}
-              </div>
-
-              <div className="min-w-0 text-[12px] leading-snug">
-                <span className="flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className="h-3.5 w-3.5 shrink-0"
-                      style={{
-                        fill: "var(--tw-accent-primary)",
-                        color: "var(--tw-accent-primary)",
-                      }}
-                      strokeWidth={0}
-                    />
-                  ))}
-
-                  <span className="ml-1 font-bold text-theme-title">
-                    4.9/5
-                  </span>
-                </span>
-
-                <span className="mt-0.5 block text-theme-muted">
-                  from 480+ SME reviewers across Sri Lanka
-                </span>
-              </div>
             </motion.div>
           </motion.div>
 

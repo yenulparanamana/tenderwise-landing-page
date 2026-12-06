@@ -166,7 +166,7 @@ export default function Hero() {
             {/* Main heading */}
             <motion.h1
               variants={item}
-              className="max-w-full text-balance font-display text-[clamp(34px,9vw,42px)] font-medium leading-[1.08] tracking-[-0.01em] text-navy-900 sm:text-5xl lg:text-6xl xl:text-[66px]"
+              className="max-w-full text-balance font-display text-[clamp(34px,9vw,42px)] font-medium leading-[1.08] tracking-[-0.01em] text-navy-900 dark:text-white sm:text-5xl lg:text-6xl xl:text-[66px]"
             >
               Read every requirement.
               <br />

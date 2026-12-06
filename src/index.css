@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Use the site's theme switcher (data-theme="dark") for dark: utilities */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root, [data-theme="warm"] {
   color-scheme: light;
   --tw-border-strong: #64748B;

@@ -127,7 +127,7 @@ export default function Navbar() {
 
           {/* Start free assessment */}
           <a
-            href="#cta"
+            href="#/login"
             className="theme-accent-btn group inline-flex shrink-0
               items-center justify-center gap-1.5 whitespace-nowrap
               rounded-full px-4 py-3 text-[12px] font-bold
@@ -227,7 +227,7 @@ export default function Navbar() {
 
               {/* Mobile / tablet CTA */}
               <a
-                href="#cta"
+                href="#/login"
                 onClick={() => setOpen(false)}
                 className="theme-accent-btn mt-5 flex items-center
                   justify-center gap-2 rounded-full px-4 py-3.5

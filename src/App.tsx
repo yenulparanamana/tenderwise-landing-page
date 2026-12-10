@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
 
@@ -15,6 +16,9 @@ import FAQ from "./components/FAQ";
 import Team from "./components/Team";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
+import AuthPage from "./components/auth/AuthPage";
+import Dashboard from "./components/auth/Dashboard";
+import { getCurrentUser } from "./utils/demoAuth";
 
 function MainContent() {
   const { scrollYProgress } = useScroll();
@@ -61,10 +65,43 @@ function MainContent() {
   );
 }
 
+// Simple hash-based routing: #/login, #/signup and #/dashboard.
+// Any other hash (e.g. #top, #faq) shows the landing page.
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash);
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  return hash;
+}
+
+function Router() {
+  const hash = useHashRoute();
+  const user = getCurrentUser();
+
+  let route: "landing" | "login" | "signup" | "dashboard" = "landing";
+  if (hash === "#/login") route = user ? "dashboard" : "login";
+  else if (hash === "#/signup") route = user ? "dashboard" : "signup";
+  else if (hash === "#/dashboard") route = user ? "dashboard" : "login";
+
+  // Start each app page at the top
+  useEffect(() => {
+    if (route !== "landing") window.scrollTo(0, 0);
+  }, [route]);
+
+  if (route === "dashboard" && user) return <Dashboard user={user} />;
+  if (route === "login" || route === "signup") return <AuthPage mode={route} />;
+  return <MainContent />;
+}
+
 export default function App() {
   return (
     <ThemeProvider>
-      <MainContent />
+      <Router />
     </ThemeProvider>
   );
 }

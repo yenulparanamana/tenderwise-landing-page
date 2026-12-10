@@ -12,6 +12,7 @@ import HowItWorks from "./components/HowItWorks";
 import Showcase from "./components/Showcase";
 import Trust from "./components/Trust";
 import FAQ from "./components/FAQ";
+import Team from "./components/Team";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 
@@ -49,6 +50,7 @@ function MainContent() {
         <HowItWorks />
         <Showcase />
         <Trust />
+        <Team />
         <FAQ />
         <CTA />
       </main>
